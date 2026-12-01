@@ -1,0 +1,14 @@
+# Private financial data: never commit
+/private/
+*.xlsx
+*.xls
+*.csv
+*backup*.json
+.claude/settings.local.json
+.env*
+
+# Build
+node_modules/
+dist/
+coverage/
+*.log
