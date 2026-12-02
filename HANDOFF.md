@@ -7,10 +7,13 @@
 
 - Task 4: PWA. Manifest + iOS tags + M icons (scripts/make-icons.ts), hand-written SW (src/pwa/sw.template.js, list/version built by scripts/sw-plugin.ts), "New version / Update" banner (applies only on tap), GitHub Actions deploy (.github/workflows/deploy.yml: typecheck, test, build, deploy). money-reviewer PASS, 124 tests. Headless Chrome under /moneyhub/: offline reload renders all screens, banner appears and Update reloads once. Public repo DuukDuul/moneyhub created and pushed with user OK; Pages (source: Actions) live at https://duukduul.github.io/moneyhub/, first run succeeded.
 
-## Next: Task 5 - real iPhone check (user runs it, we fix what fails)
-- User follows the iPhone steps (install, offline, Back up via Save to Files, Restore) and reports results.
-- Fix anything that fails; still unverified on iPhone: Safari IndexedDB, persistent storage, share sheet, safe areas, status bar, icon.
-- Ask the user before every push (every push to main deploys the live site).
+- Task 5: iOS-style restyle from approved mockup docs/mockup/task5.html (user picked app icon A "Rising line" + Teal accent #0A8FA8 light / #40C8E0 dark). Shared SVG icon set (src/ui/icons.tsx), page slide + press + dialog pop (reduced-motion aware), new PNG icons, theme-color Teal. src/core and src/data untouched. money-reviewer PASS, 124 tests. Browser-checked 390x844 and 375x667, light/dark: no overflow, no console errors; restore, save/delete balance, dialogs work. Committed locally, NOT pushed.
+
+## Next: Task 6 - push Task 5 (ask first) + real iPhone check
+- Ask the user before pushing (push to main deploys the live site).
+- iPhone results so far: balance and Cost settings work. Install / offline / Back up / Restore: not reported yet; ask again.
+- After push: check on iPhone the new icon (may need delete + re-add to home screen), slide animation, safe areas, dialogs during slide.
+- Fix anything that fails; still unverified on iPhone: Safari IndexedDB persistence, share sheet, status bar.
 
 ## Then
 - Later modules (spec "Later"), one per task.

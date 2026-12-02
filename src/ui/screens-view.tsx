@@ -3,36 +3,42 @@ import type { CheckpointDetails } from '../core/index.ts';
 import { currentCost, latestBalance, listCheckpoints, profit } from '../core/index.ts';
 import type { Ctx } from './ctx.ts';
 import { ErrorNote, Kv, Nav, Progress } from './components.tsx';
+import { Icon } from './icons.tsx';
+import type { IconName } from './icons.tsx';
 import {
   clampPercent, displayDate, fitClass, formatMoney, formatPercent, formatSigned,
 } from './format.ts';
 
-const SOON: { name: string; color: string; icon: string }[] = [
-  { name: 'Income & Expense', color: '#ff9500', icon: '⇄' },
-  { name: 'Monthly Budget', color: '#af52de', icon: '▤' },
-  { name: 'Bills', color: '#ff3b30', icon: '✉' },
-  { name: 'Net Worth', color: '#5856d6', icon: '▲' },
-  { name: 'Savings Goals', color: '#00c7be', icon: '⚑' },
+const SOON: { name: string; icon: IconName }[] = [
+  { name: 'Income & Expense', icon: 'swap' },
+  { name: 'Monthly Budget', icon: 'pie' },
+  { name: 'Bills', icon: 'bill' },
+  { name: 'Net Worth', icon: 'layers' },
+  { name: 'Savings Goals', icon: 'target' },
 ];
 
 export function Hub() {
   return (
     <>
       <div class="nav">
-        <span class="sp" />
-        <span class="t" />
-        <a class="gear" href="#/settings" aria-label="Settings">{'⚙'}</a>
+        <div class="nl" />
+        <div class="nt" />
+        <div class="nr">
+          <a class="nbi" href="#/settings" aria-label="Settings"><Icon name="gear" size={24} /></a>
+        </div>
       </div>
-      <h1 class="top">MoneyHub</h1>
+      <h1 class="lt">MoneyHub</h1>
+      <a class="feat" href="#/investment">
+        <span class="sq acc"><Icon name="chart" size={24} /></span>
+        <span class="ft"><b>Investment</b><span class="sub">Active</span></span>
+        <Icon name="chev" size={18} class="chev" />
+      </a>
+      <h2>Coming soon</h2>
       <div class="grid2">
-        <a class="tile" href="#/investment">
-          <div class="ic" style={{ background: '#34c759' }}>{'₿'}</div>
-          <div><b>Investment</b><span class="sub">Active</span></div>
-        </a>
         {SOON.map((s) => (
-          <div class="tile off" key={s.name}>
-            <div class="ic" style={{ background: s.color }}>{s.icon}</div>
-            <div><b>{s.name}</b><span class="badge">Coming soon</span></div>
+          <div class="tile" key={s.name}>
+            <span class="sq mute"><Icon name={s.icon} /></span>
+            <b>{s.name}</b>
           </div>
         ))}
       </div>
@@ -47,39 +53,50 @@ export function Investment({ ctx }: { ctx: Ctx }) {
   const p = profit(bal, cost);
   const next = listCheckpoints(ledger, today, 1).future[0];
   const balText = bal ? formatMoney(bal.amount) : 'No balance';
+  const dot = balText.lastIndexOf('.');
+  const chipClass = !p || p.profit === 0 ? 'mute' : p.profit > 0 ? 'pos' : 'neg';
   return (
     <>
       <Nav left={{ label: 'Hub', href: '#/' }} title="Investment" />
+      <div class="hero">
+        <div class="lbl">Balance</div>
+        {bal ? (
+          <div class={`huge num ${fitClass(balText)}`}>{balText.slice(0, dot)}<small>{balText.slice(dot)}</small></div>
+        ) : <div class="huge num none">{balText}</div>}
+        {p ? (
+          <span class={`chip ${chipClass} num`}>
+            {p.profit !== 0 ? <Icon name={p.profit > 0 ? 'up' : 'down'} size={15} /> : null}
+            {formatSigned(p.profit)} ({formatPercent(p.percent, true)})
+          </span>
+        ) : <span class="chip mute">No value</span>}
+        <div class="asof">{bal ? `as of ${displayDate(bal.date)}` : 'Enter your total balance to see profit.'}</div>
+      </div>
       <div class="card">
-        <div class="sub">Balance</div>
-        <div class={`big ${bal ? fitClass(balText) : 'none'}`}>{balText}</div>
-        <div class="sub gap">{bal ? `as of ${displayDate(bal.date)}` : 'Enter your total balance to see profit.'}</div>
-        <Kv label="Profit">
-          {p ? (
-            <b class={p.profit > 0 ? 'pos' : p.profit < 0 ? 'neg' : ''}>
-              {formatSigned(p.profit)} ({formatPercent(p.percent, true)})
-            </b>
-          ) : <span class="sub">No value</span>}
-        </Kv>
         <Kv label="Cost">{formatMoney(cost)}</Kv>
-        <a class="btn sec spaced" href="#/balance">Update balance</a>
+        <a class="btn tint" href="#/balance"><Icon name="refresh" size={20} />Update balance</a>
       </div>
       <h2>Next check point</h2>
       {next ? (
         <a class="card block" href="#/checkpoints">
           <div class="kv first">
             <span>{displayDate(next.date)} &middot; {next.years} years</span>
-            <span class="num"><b>{next.progressPercent === null ? 'No balance' : formatPercent(next.progressPercent)}</b></span>
+            <span class="tag">Target {formatMoney(next.target)}</span>
           </div>
+          <div class="pct num">{next.progressPercent === null ? 'No balance' : formatPercent(next.progressPercent)}</div>
           <Progress percent={clampPercent(next.progressPercent)} />
-          <div class="kv last"><span>Target</span><span class="num">{formatMoney(next.target)}</span></div>
         </a>
       ) : null}
-      <div class="card flush">
-        <a class="row" href="#/records"><span class="grow main">Records</span><span class="chev">{'›'}</span></a>
-        <a class="row" href="#/checkpoints"><span class="grow main">Check points</span><span class="chev">{'›'}</span></a>
+      <div class="list">
+        <a class="row" href="#/records">
+          <span class="sq sm tnt"><Icon name="list" size={17} /></span><span class="grow main">Records</span>
+          <Icon name="chev" size={18} class="chev" />
+        </a>
+        <a class="row" href="#/checkpoints">
+          <span class="sq sm tnt"><Icon name="flag" size={17} /></span><span class="grow main">Check points</span>
+          <Icon name="chev" size={18} class="chev" />
+        </a>
       </div>
-      <a class="btn" href="#/add">Add investment</a>
+      <a class="btn" href="#/add"><Icon name="plus" size={20} />Add investment</a>
     </>
   );
 }
@@ -89,8 +106,8 @@ function FutureCard({ cp }: { cp: CheckpointDetails }) {
   return (
     <div class="card">
       <div class="kv first"><b>{displayDate(cp.date)}</b><span class="tag">{cp.years} years</span></div>
+      <div class="pct num">{cp.progressPercent === null ? none : formatPercent(cp.progressPercent)}</div>
       <Progress percent={clampPercent(cp.progressPercent)} />
-      <Kv label="Progress">{cp.progressPercent === null ? none : <b>{formatPercent(cp.progressPercent)}</b>}</Kv>
       <Kv label="Target">{formatMoney(cp.target)}</Kv>
       <Kv label="Cost (incl. planned)">{formatMoney(cp.cost)}</Kv>
       <Kv label="Shortfall">{cp.shortfall === null ? none : <span class={cp.shortfall > 0 ? 'neg' : 'pos'}>{formatMoney(cp.shortfall)}</span>}</Kv>
@@ -134,13 +151,13 @@ export function Checkpoints({ ctx }: { ctx: Ctx }) {
   }
   return (
     <>
-      <Nav left={{ label: 'Back', href: '#/investment' }} title="Check points" />
+      <Nav left={{ label: 'Back', href: '#/investment' }} title="Check points" large />
       <ErrorNote text={error} />
       {list ? (
         <>
           <h2 class="first">Upcoming</h2>
           {list.future.map((cp) => <FutureCard cp={cp} key={cp.year} />)}
-          <button type="button" class="btn sec" onClick={() => setCount(count + 5)}>Show more</button>
+          <button type="button" class="btn tint" onClick={() => setCount(count + 5)}>Show more</button>
           {list.reached.length > 0 ? (
             <>
               <h2>Reached</h2>

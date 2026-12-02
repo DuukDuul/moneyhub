@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'preact/hooks';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import type { Ledger } from './core/index.ts';
 import { openDb } from './data/db.ts';
 import { loadLedger } from './data/store.ts';
@@ -6,7 +6,7 @@ import './ui/styles.css';
 import type { Ctx } from './ui/ctx.ts';
 import { errorText } from './ui/ctx.ts';
 import { todayLocal } from './ui/format.ts';
-import { parseRoute } from './ui/route.ts';
+import { parseRoute, routeDepth } from './ui/route.ts';
 import type { Route } from './ui/route.ts';
 import { BalanceScreen, ConfirmPlanned, ContributionForm, Records } from './ui/screens-edit.tsx';
 import { RestoreScreen, SettingsScreen } from './ui/screens-settings.tsx';
@@ -35,10 +35,17 @@ export function App() {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [today, setToday] = useState(() => todayLocal());
+  const [slide, setSlide] = useState<{ dir: 'push' | 'pop' | null; n: number }>({ dir: null, n: 0 });
+  const depth = useRef(routeDepth(route));
 
   useEffect(() => {
     const onHash = () => {
-      setRoute(parseRoute(location.hash));
+      const next = parseRoute(location.hash);
+      const d = routeDepth(next);
+      const dir = d < depth.current ? 'pop' : 'push';
+      depth.current = d;
+      setRoute(next);
+      setSlide((s) => ({ dir, n: s.n + 1 }));
       window.scrollTo(0, 0);
     };
     const onVisible = () => {
@@ -80,5 +87,5 @@ export function App() {
   }
   if (!loaded) return <main class="page"><div class="note">Loading...</div></main>;
   const ctx: Ctx = { db: loaded.db, ledger: loaded.ledger, today, reload };
-  return <><main class="page"><Screen route={route} ctx={ctx} /></main><UpdateBanner /></>;
+  return <><main class={slide.dir ? `page ${slide.dir}` : 'page'} key={slide.n}><Screen route={route} ctx={ctx} /></main><UpdateBanner /></>;
 }

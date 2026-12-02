@@ -5,7 +5,8 @@ import {
   addBalance, addContribution, confirmContribution, deleteBalance, deleteContribution,
   updateBalance, updateContribution,
 } from '../data/store.ts';
-import { AmountField, DateField, Dialog, ErrorNote, Nav } from './components.tsx';
+import { AmountField, DateField, Dialog, ErrorNote, IconButton, Nav } from './components.tsx';
+import { Icon } from './icons.tsx';
 import type { Ctx } from './ctx.ts';
 import { errorText, navigate } from './ctx.ts';
 import {
@@ -47,20 +48,21 @@ export function Records({ ctx }: { ctx: Ctx }) {
 
   return (
     <>
-      <Nav left={{ label: 'Back', href: '#/investment' }} title="Records" right={{ label: 'Add', href: '#/add?from=records' }} />
+      <Nav left={{ label: 'Back', href: '#/investment' }} title="Records" large right={{ label: 'Add', href: '#/add?from=records', icon: 'plus' }} />
       <ErrorNote text={error} />
       <h2 class="first">Planned</h2>
       {planned.length === 0 ? <div class="note">No planned items.</div> : (
-        <div class="card flush">
+        <div class="list">
           {planned.map(({ item, overdue }) => (
             <div class="row" key={item.id}>
+              <span class="sq sm wsq"><Icon name="clock" size={17} /></span>
               <div class="grow">
                 <div class="main num">{formatMoney(item.amount)}</div>
                 <div class="sub">{displayDate(item.date)}{overdue ? <> &middot; <span class="warn">Overdue</span></> : null}</div>
                 <div class="acts">
-                  <a class="iconbtn strong" href={`#/confirm/${encodeURIComponent(item.id)}`}>Confirm</a>
-                  <a class="iconbtn" href={`#/edit/${encodeURIComponent(item.id)}`}>Edit</a>
-                  <button type="button" class="iconbtn d" onClick={() => setDel(item)}>Delete</button>
+                  <a class="pill" href={`#/confirm/${encodeURIComponent(item.id)}`}><Icon name="check" size={16} />Confirm</a>
+                  <IconButton icon="pencil" label="Edit" href={`#/edit/${encodeURIComponent(item.id)}`} />
+                  <IconButton icon="trash" label="Delete" danger onClick={() => setDel(item)} />
                 </div>
               </div>
             </div>
@@ -69,15 +71,16 @@ export function Records({ ctx }: { ctx: Ctx }) {
       )}
       <h2>Invested</h2>
       {invested.length === 0 ? <div class="note">No invested records yet.</div> : (
-        <div class="card flush">
+        <div class="list">
           {invested.map(({ item, cumulative }) => (
             <div class="row" key={item.id}>
+              <span class="sq sm gsq"><Icon name="check" size={17} /></span>
               <div class="grow">
                 <div class="main num">{formatMoney(item.amount)}</div>
                 <div class="sub">{displayDate(item.date)} &middot; Cost to date {formatMoney(cumulative)}</div>
               </div>
-              <a class="iconbtn" href={`#/edit/${encodeURIComponent(item.id)}`}>Edit</a>
-              <button type="button" class="iconbtn d" onClick={() => setDel(item)}>Delete</button>
+              <IconButton icon="pencil" label="Edit" href={`#/edit/${encodeURIComponent(item.id)}`} />
+              <IconButton icon="trash" label="Delete" danger onClick={() => setDel(item)} />
             </div>
           ))}
         </div>
@@ -141,20 +144,16 @@ export function ContributionForm({ ctx, id, from }: { ctx: Ctx; id?: string; fro
         title={existing ? 'Edit investment' : 'Add investment'}
         right={{ label: 'Save', onClick: save, disabled: busy }}
       />
-      <div class="card spaced">
-        <AmountField label="Amount (THB)" value={amount} onChange={setAmount} quick />
-        <DateField label="Date" value={date} onChange={setDate} />
-        <div class="field last">
-          <label class="f">Status</label>
-          <div class="pillseg">
-            <button type="button" class={status === 'invested' ? 'on' : ''} onClick={() => setStatus('invested')}>Invested</button>
-            <button type="button" class={status === 'planned' ? 'on' : ''} onClick={() => setStatus('planned')}>Planned</button>
-          </div>
-          <div class="note inline">Invested cannot be dated in the future.</div>
-        </div>
+      <AmountField label="Amount (THB)" value={amount} onChange={setAmount} quick />
+      <DateField label="Date" value={date} onChange={setDate} />
+      <h2>Status</h2>
+      <div class="seg2">
+        <button type="button" class={status === 'invested' ? 'on' : ''} onClick={() => setStatus('invested')}>Invested</button>
+        <button type="button" class={status === 'planned' ? 'on' : ''} onClick={() => setStatus('planned')}>Planned</button>
       </div>
+      <div class="note">Invested cannot be dated in the future.</div>
       <ErrorNote text={error} />
-      {existing ? <button type="button" class="btn danger" onClick={() => setConfirmDel(true)}>Delete record</button> : null}
+      {existing ? <button type="button" class="btn danger gap" onClick={() => setConfirmDel(true)}><Icon name="trash" size={20} />Delete record</button> : null}
       {confirmDel && existing ? (
         <Dialog
           title="Delete this record?"
@@ -192,16 +191,14 @@ export function ConfirmPlanned({ ctx, id }: { ctx: Ctx; id: string }) {
   return (
     <>
       <Nav left={{ label: 'Cancel', href: '#/records' }} title="Confirm planned" />
-      <div class="note pad">
+      <div class="note c top">
         Planned {displayDate(plan.date)} &middot; {formatMoney(plan.amount)}. Adjust the amount or date before confirming.
       </div>
-      <div class="card">
-        <AmountField label="Amount (THB)" value={amount} onChange={setAmount} quick />
-        <DateField label="Date" value={date} onChange={setDate} />
-      </div>
+      <AmountField label="Amount (THB)" value={amount} onChange={setAmount} quick />
+      <DateField label="Date" value={date} onChange={setDate} />
       <ErrorNote text={error} />
-      <button type="button" class="btn" disabled={busy} onClick={confirm}>Confirm as invested</button>
-      <div class="note center">It counts toward cost only after you confirm.</div>
+      <button type="button" class="btn" disabled={busy} onClick={confirm}><Icon name="check" size={20} />Confirm as invested</button>
+      <div class="note c">It counts toward cost only after you confirm.</div>
     </>
   );
 }
@@ -273,24 +270,23 @@ export function BalanceScreen({ ctx }: { ctx: Ctx }) {
   return (
     <>
       <Nav left={{ label: 'Back', href: '#/investment' }} title={editing ? 'Edit balance' : 'Update balance'} />
-      <div class="card spaced">
-        <AmountField label="Total balance (THB)" value={amount} onChange={setAmount} />
-        <DateField label="Date (not in the future)" value={date} onChange={setDate} />
-        <ErrorNote text={error} />
-        <button type="button" class="btn" disabled={busy} onClick={save}>{editing ? 'Save changes' : 'Save balance'}</button>
-        {editing ? <button type="button" class="btn sec spaced" onClick={stopEdit}>Cancel edit</button> : null}
-      </div>
+      <AmountField label="Total balance (THB)" value={amount} onChange={setAmount} />
+      <DateField label="Date (not in the future)" value={date} onChange={setDate} />
+      <ErrorNote text={error} />
+      <button type="button" class="btn" disabled={busy} onClick={save}><Icon name="check" size={20} />{editing ? 'Save changes' : 'Save balance'}</button>
+      {editing ? <button type="button" class="btn tint" onClick={stopEdit}>Cancel edit</button> : null}
       <h2>History</h2>
       {history.length === 0 ? <div class="note">No balance entries yet.</div> : (
-        <div class="card flush">
+        <div class="list">
           {history.map((b) => (
             <div class="row" key={b.id}>
+              <span class="sq sm tnt"><Icon name="chart" size={17} /></span>
               <div class="grow">
                 <div class="main num">{formatMoney(b.amount)}</div>
                 <div class="sub">{displayDate(b.date)}{latest && latest.id === b.id ? ' · Latest' : ''}</div>
               </div>
-              <button type="button" class="iconbtn" onClick={() => startEdit(b)}>Edit</button>
-              <button type="button" class="iconbtn d" onClick={() => setDel(b)}>Delete</button>
+              <IconButton icon="pencil" label="Edit" onClick={() => startEdit(b)} />
+              <IconButton icon="trash" label="Delete" danger onClick={() => setDel(b)} />
             </div>
           ))}
         </div>

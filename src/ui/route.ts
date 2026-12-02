@@ -50,3 +50,14 @@ export function routeToHash(r: Route): string {
     default: return `#/${r.name}`;
   }
 }
+
+/** How deep a screen sits in the navigation tree (hub = 0). Used to pick the slide direction. */
+export function routeDepth(r: Route): number {
+  switch (r.name) {
+    case 'hub': return 0;
+    case 'investment': case 'settings': return 1;
+    case 'records': case 'checkpoints': case 'balance': case 'restore': return 2;
+    case 'add': return r.from === 'records' ? 3 : 2;
+    case 'edit': case 'confirm': return 3;
+  }
+}
