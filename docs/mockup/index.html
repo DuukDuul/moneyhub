@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoneyHub mockup - Task 3</title>
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--text:#000;--sub:#6c6c70;--sep:#d8d8dc;--blue:#007aff;--green:#1c9c3f;--red:#d92d20;--fill:#e9e9ee;--page:#d9dbe0;--warn:#c25a00;color-scheme:light}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#000;--card:#1c1c1e;--text:#fff;--sub:#9a9aa0;--sep:#38383a;--blue:#0a84ff;--green:#32d15b;--red:#ff6961;--fill:#2c2c2e;--page:#111;--warn:#ff9f0a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--text:#fff;--sub:#9a9aa0;--sep:#38383a;--blue:#0a84ff;--green:#32d15b;--red:#ff6961;--fill:#2c2c2e;--page:#111;--warn:#ff9f0a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--page);color:var(--text);padding-bottom:40px}
+.bar{position:sticky;top:0;z-index:50;background:var(--page);padding:12px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--sep)}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px}
+.seg button{border:0;background:none;color:var(--text);font:inherit;font-size:14px;padding:6px 16px;border-radius:7px;cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px #0004;font-weight:600}
+.bar small{color:var(--sub)}
+.wall{display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:center;padding:24px 12px}
+.fw{width:390px;max-width:100%}
+.fw.hl .phone{outline:4px solid var(--blue)}
+.label{font-size:14px;font-weight:600;margin:0 0 8px 6px;color:var(--text)}
+.phone{position:relative;width:390px;height:844px;background:var(--bg);border-radius:44px;overflow:hidden;border:1px solid var(--sep);box-shadow:0 8px 30px #0003}
+.status{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-size:15px;font-weight:600;background:var(--bg);z-index:5}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--text);opacity:.85;z-index:5}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(47px + env(safe-area-inset-top,0px)) 16px calc(34px + env(safe-area-inset-bottom,0px))}
+.nav{display:flex;align-items:center;min-height:44px;margin:0 -4px 4px;gap:6px}
+.nav .t{flex:1;text-align:center;font-weight:600;font-size:17px}
+.nav a,.link{color:var(--blue);cursor:pointer;font-size:17px;background:none;border:0;font-family:inherit;padding:0}
+.nav .sp{min-width:60px}
+h1{font-size:32px;font-weight:700;margin:4px 0 14px}
+h2{font-size:13px;text-transform:uppercase;color:var(--sub);margin:20px 12px 6px;font-weight:400;letter-spacing:.2px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;min-width:0}
+.card.flush{padding:0;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:48px;border-bottom:1px solid var(--sep);min-width:0}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.row .main{font-size:17px;overflow-wrap:anywhere}
+.row .sub{font-size:13px;color:var(--sub);margin-top:2px;overflow-wrap:anywhere}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{color:var(--sub);font-size:13px}
+.big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px;white-space:nowrap}
+.pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:16px;padding:14px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;min-width:0}
+.tile.off{opacity:.55;cursor:default}
+.tile .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:20px}
+.tile b{font-size:16px;display:block;overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:var(--fill);color:var(--sub);margin-top:4px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:600;padding:15px;text-align:center;cursor:pointer}
+.btn.sec{background:var(--fill);color:var(--blue)}
+.btn.danger{background:var(--fill);color:var(--red)}
+.prog{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px;min-width:0}
+.kv span:first-child{color:var(--sub);flex:0 1 auto}
+.kv span:last-child{text-align:right;min-width:0}
+.input{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid var(--sep);background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums}
+label.f{display:block;font-size:13px;color:var(--sub);margin:0 0 6px}
+.field{margin-bottom:16px}
+.quick{display:flex;gap:8px;margin-top:8px}
+.quick button{flex:1;padding:10px 0;font:inherit;font-size:15px;font-weight:600;border-radius:10px;border:0;background:var(--fill);color:var(--blue);cursor:pointer}
+.quick button:active{opacity:.6}
+.pillseg{display:flex;background:var(--fill);border-radius:9px;padding:2px}
+.pillseg button{flex:1;border:0;background:none;color:var(--text);font:inherit;font-size:15px;padding:8px;border-radius:7px;cursor:pointer}
+.pillseg button.on{background:var(--card);box-shadow:0 1px 3px #0003;font-weight:600}
+.iconbtn{border:0;background:var(--fill);color:var(--blue);font:inherit;font-size:13px;padding:6px 10px;border-radius:14px;cursor:pointer}
+.iconbtn.d{color:var(--red)}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.overlay{position:absolute;inset:0;background:#0007;z-index:20;display:flex;align-items:center;justify-content:center;padding:28px}
+.dlg{background:var(--card);border-radius:16px;width:100%;padding:20px 16px 12px;text-align:center}
+.dlg h3{font-size:17px;margin-bottom:6px}
+.dlg p{font-size:13px;color:var(--sub);margin-bottom:14px;overflow-wrap:anywhere}
+.dlg .b{display:flex;border-top:1px solid var(--sep);margin:0 -16px}
+.dlg .b button{flex:1;border:0;background:none;font:inherit;font-size:17px;padding:13px 0;color:var(--blue);cursor:pointer}
+.dlg .b button+button{border-left:1px solid var(--sep);font-weight:600}
+.dlg .b button.r{color:var(--red)}
+.note{font-size:12px;color:var(--sub);margin:6px 12px}
+.gear{font-size:24px;color:var(--blue);cursor:pointer;background:none;border:0}
+.chev{color:var(--sub)}
+.tag{font-size:12px;font-weight:600;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="seg" id="seg"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="auto" class="on">Follow OS</button></div>
+ <small>MoneyHub Task 3 mockup. Fake numbers. Today = 02/12/2026.</small>
+</div>
+<div class="wall">
+
+<!-- 1 HUB -->
+<section class="fw" id="f-hub"><div class="label">1. Hub</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><span class="sp"></span><span class="t"></span><button class="gear" data-go="f-settings" aria-label="Settings">&#9881;</button></div>
+ <h1 style="margin-top:0">MoneyHub</h1>
+ <div class="grid2">
+  <div class="tile" data-go="f-inv"><div class="ic" style="background:#34c759">&#8383;</div><div><b>Investment</b><span class="sub">Active</span></div></div>
+  <div class="tile off"><div class="ic" style="background:#ff9500">&#8644;</div><div><b>Income &amp; Expense</b><span class="badge">Coming soon</span></div></div>
+  <div class="tile off"><div class="ic" style="background:#af52de">&#9636;</div><div><b>Monthly Budget</b><span class="badge">Coming soon</span></div></div>
+  <div class="tile off"><div class="ic" style="background:#ff3b30">&#9993;</div><div><b>Bills</b><span class="badge">Coming soon</span></div></div>
+  <div class="tile off"><div class="ic" style="background:#5856d6">&#9650;</div><div><b>Net Worth</b><span class="badge">Coming soon</span></div></div>
+  <div class="tile off"><div class="ic" style="background:#00c7be">&#9873;</div><div><b>Savings Goals</b><span class="badge">Coming soon</span></div></div>
+ </div>
+</div></div></section>
+
+<!-- 2 INVESTMENT -->
+<section class="fw" id="f-inv"><div class="label">2. Investment</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a data-go="f-hub">&#8249; Hub</a><span class="t">Investment</span><span class="sp"></span></div>
+ <div class="card">
+  <div class="sub">Balance</div>
+  <div class="big">฿131,500.00</div>
+  <div class="sub" style="margin-bottom:10px">as of 02/12/2026</div>
+  <div class="kv"><span>Profit</span><span class="num pos"><b>+฿11,500.00 (+9.58%)</b></span></div>
+  <div class="kv"><span>Cost</span><span class="num">฿120,000.00</span></div>
+  <button class="btn sec" style="margin-top:8px" data-go="f-bal">Update balance</button>
+ </div>
+ <h2>Next check point</h2>
+ <div class="card" data-go="f-cp" style="cursor:pointer">
+  <div class="kv" style="padding-top:0"><span>07/01/2027 &middot; 2 years</span><span class="num"><b>83.6%</b></span></div>
+  <div class="prog"><i style="width:83.6%"></i></div>
+  <div class="kv" style="padding-bottom:0"><span>Target</span><span class="num">฿157,300.00</span></div>
+ </div>
+ <div class="card flush">
+  <div class="row" data-go="f-rec" style="cursor:pointer"><span class="grow main">Records</span><span class="chev">&#8250;</span></div>
+  <div class="row" data-go="f-cp" style="cursor:pointer"><span class="grow main">Check points</span><span class="chev">&#8250;</span></div>
+ </div>
+ <button class="btn" data-go="f-add">Add investment</button>
+</div></div></section>
+
+<!-- 2b LONG NUMBER -->
+<section class="fw" id="f-long"><div class="label">2b. Long-number fit check (Investment)</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a>&#8249; Hub</a><span class="t">Investment</span><span class="sp"></span></div>
+ <div class="card">
+  <div class="sub">Balance</div>
+  <div class="big">฿12,345,678.90</div>
+  <div class="sub" style="margin-bottom:10px">as of 02/12/2026</div>
+  <div class="kv"><span>Profit</span><span class="num neg"><b>-฿1,234,567.89 (-9.09%)</b></span></div>
+  <div class="kv"><span>Cost</span><span class="num">฿13,580,246.79</span></div>
+  <button class="btn sec" style="margin-top:8px">Update balance</button>
+ </div>
+ <h2>Next check point</h2>
+ <div class="card">
+  <div class="kv" style="padding-top:0"><span>07/01/2027 &middot; 2 years</span><span class="num"><b>75.1%</b></span></div>
+  <div class="prog"><i style="width:75.1%"></i></div>
+  <div class="kv" style="padding-bottom:0"><span>Target</span><span class="num">฿16,432,098.64</span></div>
+ </div>
+ <div class="note">Shows that large values still fit 390px. Profit is green with +, loss is red with -.</div>
+</div></div></section>
+
+<!-- 3 RECORDS -->
+<section class="fw" id="f-rec"><div class="label">3. Records</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a data-go="f-inv">&#8249; Back</a><span class="t">Records</span><a data-go="f-add">Add</a></div>
+ <h2 style="margin-top:8px">Planned</h2>
+ <div class="card flush">
+  <div class="row"><div class="grow"><div class="main num">฿5,000.00</div><div class="sub">25/11/2026 &middot; <span class="warn">Overdue</span></div>
+   <div class="acts"><button class="iconbtn" data-go="f-confirm" style="font-weight:600">Confirm</button><button class="iconbtn" data-go="f-add">Edit</button><button class="iconbtn d" data-go="f-del">Delete</button></div></div></div>
+  <div class="row"><div class="grow"><div class="main num">฿5,000.00</div><div class="sub">05/12/2026</div>
+   <div class="acts"><button class="iconbtn" data-go="f-confirm" style="font-weight:600">Confirm</button><button class="iconbtn" data-go="f-add">Edit</button><button class="iconbtn d" data-go="f-del">Delete</button></div></div></div>
+ </div>
+ <h2>Invested</h2>
+ <div class="card flush">
+  <div class="row"><div class="grow"><div class="main num">฿10,000.00</div><div class="sub">05/11/2026 &middot; Cost to date ฿120,000.00</div></div><button class="iconbtn" data-go="f-add">Edit</button><button class="iconbtn d" data-go="f-del">Delete</button></div>
+  <div class="row"><div class="grow"><div class="main num">฿10,000.00</div><div class="sub">05/10/2026 &middot; Cost to date ฿110,000.00</div></div><button class="iconbtn" data-go="f-add">Edit</button><button class="iconbtn d" data-go="f-del">Delete</button></div>
+  <div class="row"><div class="grow"><div class="main num">฿20,000.00</div><div class="sub">07/09/2026 &middot; Cost to date ฿100,000.00</div></div><button class="iconbtn" data-go="f-add">Edit</button><button class="iconbtn d" data-go="f-del">Delete</button></div>
+  <div class="row"><div class="grow"><div class="main num">฿20,000.00</div><div class="sub">05/08/2026 &middot; Cost to date ฿80,000.00</div></div><button class="iconbtn" data-go="f-add">Edit</button><button class="iconbtn d" data-go="f-del">Delete</button></div>
+  <div class="row"><div class="grow"><div class="main num">฿30,000.00</div><div class="sub">07/07/2026 &middot; Cost to date ฿60,000.00</div></div><button class="iconbtn" data-go="f-add">Edit</button><button class="iconbtn d" data-go="f-del">Delete</button></div>
+  <div class="row"><div class="grow"><div class="main num">฿30,000.00</div><div class="sub">05/06/2026 &middot; Cost to date ฿30,000.00</div></div><button class="iconbtn" data-go="f-add">Edit</button><button class="iconbtn d" data-go="f-del">Delete</button></div>
+ </div>
+</div></div></section>
+
+<!-- 3b DELETE CONFIRM -->
+<section class="fw" id="f-del"><div class="label">3b. Records: delete confirmation</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a>&#8249; Back</a><span class="t">Records</span><a>Add</a></div>
+ <h2 style="margin-top:8px">Invested</h2>
+ <div class="card flush">
+  <div class="row"><div class="grow"><div class="main num">฿10,000.00</div><div class="sub">05/11/2026 &middot; Cost to date ฿120,000.00</div></div></div>
+  <div class="row"><div class="grow"><div class="main num">฿10,000.00</div><div class="sub">05/10/2026 &middot; Cost to date ฿110,000.00</div></div></div>
+ </div>
+</div>
+<div class="overlay"><div class="dlg"><h3>Delete this record?</h3><p>฿10,000.00 on 05/11/2026 will be removed and cost will be recalculated.</p>
+ <div class="b"><button data-go="f-rec">Cancel</button><button class="r" data-go="f-rec">Delete</button></div></div></div>
+</div></section>
+
+<!-- 4 CHECK POINTS -->
+<section class="fw" id="f-cp"><div class="label">4. Check points</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a data-go="f-inv">&#8249; Back</a><span class="t">Check points</span><span class="sp"></span></div>
+ <h2 style="margin-top:8px">Upcoming</h2>
+
+ <div class="card"><div class="kv" style="padding-top:0"><b>07/01/2027</b><span class="tag">2 years</span></div>
+  <div class="prog"><i style="width:83.6%"></i></div>
+  <div class="kv"><span>Progress</span><span class="num"><b>83.6%</b></span></div>
+  <div class="kv"><span>Target</span><span class="num">฿157,300.00</span></div>
+  <div class="kv"><span>Cost (incl. planned)</span><span class="num">฿130,000.00</span></div>
+  <div class="kv"><span>Shortfall</span><span class="num neg">฿25,800.00</span></div>
+  <div class="kv"><span>Planned deposits left</span><span class="num">฿10,000.00</span></div>
+  <div class="kv" style="padding-bottom:0"><span>Growth still needed</span><span class="num"><b>฿15,800.00</b></span></div></div>
+
+ <div class="card"><div class="kv" style="padding-top:0"><b>07/01/2028</b><span class="tag">3 years</span></div>
+  <div class="prog"><i style="width:76%"></i></div>
+  <div class="kv"><span>Progress</span><span class="num"><b>76.0%</b></span></div>
+  <div class="kv"><span>Target</span><span class="num">฿173,030.00</span></div>
+  <div class="kv"><span>Cost (incl. planned)</span><span class="num">฿130,000.00</span></div>
+  <div class="kv"><span>Shortfall</span><span class="num neg">฿41,530.00</span></div>
+  <div class="kv"><span>Planned deposits left</span><span class="num">฿10,000.00</span></div>
+  <div class="kv" style="padding-bottom:0"><span>Growth still needed</span><span class="num"><b>฿31,530.00</b></span></div></div>
+
+ <div class="card"><div class="kv" style="padding-top:0"><b>07/01/2029</b><span class="tag">4 years</span></div>
+  <div class="prog"><i style="width:69.1%"></i></div>
+  <div class="kv"><span>Progress</span><span class="num"><b>69.1%</b></span></div>
+  <div class="kv"><span>Target</span><span class="num">฿190,333.00</span></div>
+  <div class="kv"><span>Cost (incl. planned)</span><span class="num">฿130,000.00</span></div>
+  <div class="kv"><span>Shortfall</span><span class="num neg">฿58,833.00</span></div>
+  <div class="kv"><span>Planned deposits left</span><span class="num">฿10,000.00</span></div>
+  <div class="kv" style="padding-bottom:0"><span>Growth still needed</span><span class="num"><b>฿48,833.00</b></span></div></div>
+
+ <div class="card"><div class="kv" style="padding-top:0"><b>07/01/2030</b><span class="tag">5 years</span></div>
+  <div class="prog"><i style="width:62.8%"></i></div>
+  <div class="kv"><span>Progress</span><span class="num"><b>62.8%</b></span></div>
+  <div class="kv"><span>Target</span><span class="num">฿209,366.30</span></div>
+  <div class="kv"><span>Cost (incl. planned)</span><span class="num">฿130,000.00</span></div>
+  <div class="kv"><span>Shortfall</span><span class="num neg">฿77,866.30</span></div>
+  <div class="kv"><span>Planned deposits left</span><span class="num">฿10,000.00</span></div>
+  <div class="kv" style="padding-bottom:0"><span>Growth still needed</span><span class="num"><b>฿67,866.30</b></span></div></div>
+
+ <div class="card"><div class="kv" style="padding-top:0"><b>07/01/2031</b><span class="tag">6 years</span></div>
+  <div class="prog"><i style="width:57.1%"></i></div>
+  <div class="kv"><span>Progress</span><span class="num"><b>57.1%</b></span></div>
+  <div class="kv"><span>Target</span><span class="num">฿230,302.93</span></div>
+  <div class="kv"><span>Cost (incl. planned)</span><span class="num">฿130,000.00</span></div>
+  <div class="kv"><span>Shortfall</span><span class="num neg">฿98,802.93</span></div>
+  <div class="kv"><span>Planned deposits left</span><span class="num">฿10,000.00</span></div>
+  <div class="kv" style="padding-bottom:0"><span>Growth still needed</span><span class="num"><b>฿88,802.93</b></span></div></div>
+
+ <button class="btn sec">Show more</button>
+
+ <h2>Reached</h2>
+ <div class="card"><div class="kv" style="padding-top:0"><b>07/01/2027</b><span class="tag">2 years</span></div>
+  <div class="kv"><span>Target</span><span class="num">฿145,200.00</span></div>
+  <div class="kv"><span>Cost (invested only)</span><span class="num">฿120,000.00</span></div>
+  <div class="kv"><span>Balance at CP</span><span class="num sub"><b>No balance</b></span></div>
+  <div class="note" style="margin:6px 0 0">Illustrative: shown as if this CP were already past, with no balance on or before its date.</div></div>
+ <div class="card"><div class="kv" style="padding-top:0"><b>07/01/2028</b><span class="tag">3 years</span></div>
+  <div class="kv"><span>Target</span><span class="num">฿159,720.00</span></div>
+  <div class="kv"><span>Cost (invested only)</span><span class="num">฿120,000.00</span></div>
+  <div class="kv"><span>Balance (05/01/2028)</span><span class="num">฿165,000.00</span></div>
+  <div class="kv" style="padding-bottom:0"><span>Result</span><span class="num pos"><b>+฿5,280.00 above target</b></span></div>
+  <div class="note" style="margin:6px 0 0">Illustrative reached example with a balance.</div></div>
+</div></div></section>
+
+<!-- 5 ADD/EDIT -->
+<section class="fw" id="f-add"><div class="label">5. Add / edit investment</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a data-go="f-inv">Cancel</a><span class="t">Add investment</span><a data-go="f-inv" style="font-weight:600">Save</a></div>
+ <div class="card" style="margin-top:12px">
+  <div class="field"><label class="f">Amount (THB)</label><input class="input amt" inputmode="decimal" value="0.00">
+   <div class="quick"><button data-add="1000">+1,000</button><button data-add="5000">+5,000</button><button data-add="10000">+10,000</button></div>
+   <div class="note" style="margin:6px 0 0">Each tap adds to the amount. <a class="link" data-clear style="font-size:12px">Clear</a></div></div>
+  <div class="field"><label class="f">Date</label><input class="input" value="02/12/2026"></div>
+  <div class="field" style="margin-bottom:0"><label class="f">Status</label>
+   <div class="pillseg"><button class="on">Invested</button><button>Planned</button></div>
+   <div class="note" style="margin:6px 0 0">Invested cannot be dated in the future.</div></div>
+ </div>
+ <button class="btn danger" data-go="f-del">Delete record</button>
+ <div class="note" style="text-align:center">Delete shows only when editing.</div>
+</div></div></section>
+
+<!-- 6 CONFIRM PLANNED -->
+<section class="fw" id="f-confirm"><div class="label">6. Confirm planned item</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a data-go="f-rec">Cancel</a><span class="t">Confirm planned</span><span class="sp"></span></div>
+ <div class="note" style="margin:12px 12px 12px">Planned 25/11/2026 &middot; ฿5,000.00. Adjust the amount or date before confirming.</div>
+ <div class="card">
+  <div class="field"><label class="f">Amount (THB)</label><input class="input amt" inputmode="decimal" value="5,000.00">
+   <div class="quick"><button data-add="1000">+1,000</button><button data-add="5000">+5,000</button><button data-add="10000">+10,000</button></div>
+   <div class="note" style="margin:6px 0 0"><a class="link" data-clear style="font-size:12px">Clear</a></div></div>
+  <div class="field" style="margin-bottom:0"><label class="f">Date</label><input class="input" value="02/12/2026"></div>
+ </div>
+ <button class="btn" data-go="f-rec">Confirm as invested</button>
+ <div class="note" style="text-align:center">It counts toward cost only after you confirm.</div>
+</div></div></section>
+
+<!-- 7 SETTINGS -->
+<section class="fw" id="f-settings"><div class="label">7. Settings</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a data-go="f-hub">&#8249; Hub</a><span class="t">Settings</span><span class="sp"></span></div>
+ <h2>Backup</h2>
+ <div class="card flush">
+  <div class="row"><span class="grow main">Last backup</span><span class="sub num">01/12/2026 18:30</span></div>
+  <div class="row" style="cursor:pointer"><span class="grow main link">Back up to file</span></div>
+  <div class="row" style="cursor:pointer" data-go="f-restore"><span class="grow main link">Restore from file</span><span class="chev">&#8250;</span></div>
+ </div>
+ <h2>Check points</h2>
+ <div class="card flush">
+  <div class="row"><span class="grow main">Yearly target</span><span class="num"><input class="input" style="width:90px;text-align:right;padding:6px 8px" value="10"> %</span></div>
+  <div class="row"><span class="grow main">CP day</span><input class="input" style="width:80px;text-align:right;padding:6px 8px" value="7"></div>
+  <div class="row"><span class="grow main">CP month</span><span class="num link">January &#9662;</span></div>
+ </div>
+ <div class="note">29 February is not allowed. Changing the day or month does not change the years count (first CP 2027 = 2 years).</div>
+</div></div></section>
+
+<!-- 7b RESTORE -->
+<section class="fw" id="f-restore"><div class="label">7b. Restore: preview and replace confirmation</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a data-go="f-settings">&#8249; Settings</a><span class="t">Restore</span><span class="sp"></span></div>
+ <h2>File check passed</h2>
+ <div class="card">
+  <div class="kv" style="padding-top:0"><span>File</span><span>moneyhub-backup.json</span></div>
+  <div class="kv"><span>Investments</span><span class="num">18</span></div>
+  <div class="kv"><span>Balance entries</span><span class="num">7</span></div>
+  <div class="kv" style="padding-bottom:0"><span>Settings</span><span class="num">included</span></div>
+ </div>
+ <div class="note">Restore replaces all data on this device. It is all-or-nothing.</div>
+ <button class="btn" style="margin-top:12px">Restore</button>
+</div>
+<div class="overlay"><div class="dlg"><h3>Replace all data?</h3><p>Current data on this device (12 investments, 5 balance entries) will be replaced by the file (18 investments, 7 balance entries).</p>
+ <div class="b"><button data-go="f-settings">Cancel</button><button class="r" data-go="f-settings">Replace</button></div></div></div>
+</div></section>
+
+<!-- 8 BALANCE -->
+<section class="fw" id="f-bal"><div class="label">8. Update balance and history</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a data-go="f-inv">&#8249; Back</a><span class="t">Update balance</span><span class="sp"></span></div>
+ <div class="card" style="margin-top:12px">
+  <div class="field"><label class="f">Total balance (THB)</label><input class="input" inputmode="decimal" value="131,500.00"></div>
+  <div class="field" style="margin-bottom:12px"><label class="f">Date (not in the future)</label><input class="input" value="02/12/2026"></div>
+  <button class="btn" data-go="f-inv">Save balance</button>
+ </div>
+ <h2>History</h2>
+ <div class="card flush">
+  <div class="row"><div class="grow"><div class="main num">฿131,500.00</div><div class="sub">02/12/2026 &middot; Latest</div></div><button class="iconbtn">Edit</button><button class="iconbtn d" data-go="f-baldel">Delete</button></div>
+  <div class="row"><div class="grow"><div class="main num">฿128,000.00</div><div class="sub">01/11/2026</div></div><button class="iconbtn">Edit</button><button class="iconbtn d" data-go="f-baldel">Delete</button></div>
+  <div class="row"><div class="grow"><div class="main num">฿124,200.00</div><div class="sub">01/10/2026</div></div><button class="iconbtn">Edit</button><button class="iconbtn d" data-go="f-baldel">Delete</button></div>
+  <div class="row"><div class="grow"><div class="main num">฿119,800.00</div><div class="sub">01/09/2026</div></div><button class="iconbtn">Edit</button><button class="iconbtn d" data-go="f-baldel">Delete</button></div>
+ </div>
+</div></div></section>
+
+<!-- 8b BALANCE DELETE -->
+<section class="fw" id="f-baldel"><div class="label">8b. Balance entry: delete confirmation</div>
+<div class="phone"><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div>
+<div class="scroll">
+ <div class="nav"><a>&#8249; Back</a><span class="t">Update balance</span><span class="sp"></span></div>
+ <h2 style="margin-top:20px">History</h2>
+ <div class="card flush">
+  <div class="row"><div class="grow"><div class="main num">฿131,500.00</div><div class="sub">02/12/2026 &middot; Latest</div></div></div>
+  <div class="row"><div class="grow"><div class="main num">฿128,000.00</div><div class="sub">01/11/2026</div></div></div>
+ </div>
+</div>
+<div class="overlay"><div class="dlg"><h3>Delete this balance?</h3><p>฿131,500.00 on 02/12/2026 will be removed. The previous entry becomes the latest balance.</p>
+ <div class="b"><button data-go="f-bal">Cancel</button><button class="r" data-go="f-bal">Delete</button></div></div></div>
+</div></section>
+
+</div>
+<script>
+(function(){
+ var root=document.documentElement,seg=document.getElementById('seg');
+ seg.addEventListener('click',function(e){var t=e.target.getAttribute('data-t');if(!t)return;
+  root.setAttribute('data-theme',t);[].forEach.call(seg.children,function(b){b.classList.toggle('on',b===e.target)});});
+ document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g){var el=document.getElementById(g.getAttribute('data-go'));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hl');setTimeout(function(){el.classList.remove('hl')},1200);}return;}
+  var a=e.target.closest('[data-add]');
+  if(a){var inp=a.closest('.field').querySelector('.amt');var v=parseFloat((inp.value||'0').replace(/,/g,''))||0;v+=Number(a.getAttribute('data-add'));
+   inp.value=v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return;}
+  var c=e.target.closest('[data-clear]');
+  if(c){c.closest('.field').querySelector('.amt').value='0.00';}
+ });
+})();
+</script>
+</body>
+</html>
