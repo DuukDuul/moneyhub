@@ -10,6 +10,7 @@ import { parseRoute } from './ui/route.ts';
 import type { Route } from './ui/route.ts';
 import { BalanceScreen, ConfirmPlanned, ContributionForm, Records } from './ui/screens-edit.tsx';
 import { RestoreScreen, SettingsScreen } from './ui/screens-settings.tsx';
+import { UpdateBanner } from './ui/update-banner.tsx';
 import { Checkpoints, Hub, Investment } from './ui/screens-view.tsx';
 
 type Loaded = { db: IDBDatabase; ledger: Ledger };
@@ -79,5 +80,5 @@ export function App() {
   }
   if (!loaded) return <main class="page"><div class="note">Loading...</div></main>;
   const ctx: Ctx = { db: loaded.db, ledger: loaded.ledger, today, reload };
-  return <main class="page"><Screen route={route} ctx={ctx} /></main>;
+  return <><main class="page"><Screen route={route} ctx={ctx} /></main><UpdateBanner /></>;
 }
