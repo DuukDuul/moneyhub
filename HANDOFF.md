@@ -6,7 +6,7 @@
 
 ## Next: Task 3 - six screens (spec section 3), light and dark, no overflow on iPhone
 - Build on src/core and src/data; src/app.tsx is only a placeholder.
-- Ask the user first: the approved mockup file is not in the repo.
+- The earlier mockup is lost (new sessions cannot see it). First make a new mockup from spec section 3, save it in docs/mockup/ (made-up numbers only), get the user's approval, then build.
 - Done when: all six screens plus balance form/history work against real storage; typecheck, tests, build pass; money-reviewer PASS; checked in the browser at iPhone size in light and dark; private/moneyhub-backup.json restores through Settings and matches private/acceptance.md; committed locally.
 
 ## Then
